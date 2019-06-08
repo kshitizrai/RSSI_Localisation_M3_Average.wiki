@@ -1,13 +1,13 @@
 # Welcome to the RSSI_Localisation_M3_Average wiki!
 
-// Done in anchor_received file
+##  Done in anchor_received file
 Every value from anchor is taken and averaged after 5 values, corresponding radius of the target with respect to the anchor is calculated using the A(P at 1m)(Known) and n(Known).
 
-                        ## r = 10^((A - Preceived)/10*n);              // Done in anchor_received file
-// Done in TAG_File
+                      ###  r = 10^((A - Preceived)/10*n);    Done in anchor_received file
+## Done in TAG_File
 When at least three anchors data is received the target location is calculated using the intersection formula for three circles.   
  
-// Flow
+ ## Flow
 1. Serial port setup
 2. Getting tag and anchor from tag.csv and anchor.csv respectively.
 3. Tag array and anchor array formed
