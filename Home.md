@@ -1,19 +1,39 @@
-# Welcome to the RSSI_Localisation_M3_Average wiki!
+# RSSI Localisation
 
-##  Done in anchor_received file
-Every value from anchor is taken and averaged after 5 values, corresponding radius of the target with respect to the anchor is calculated using the A(P at 1m)(Known) and n(Known).
+What we are presenting here, is a processing code which gets RSSI values from multiple anchor nodes with fixed location and known coordinates between the Anchor Node and Target Nodes. Which is used to predict the x,y location of the target.
 
-                      ###  r = 10^((A - Preceived)/10*n);    Done in anchor_received file
-## Done in TAG_File
-When at least three anchors data is received the target location is calculated using the intersection formula for three circles.   
- 
- ## Flow
-1. Serial port setup
-2. Getting tag and anchor from tag.csv and anchor.csv respectively.
-3. Tag array and anchor array formed
-4. When a packet received, if CRC and header check passes the corresponding index of tag is calculated and it's index is called to add anchor data.
-5. If failed the packet is dropped.
-6. Steps 2-5 are repeated till the 5 values for at least three nodes is not received.
-7. After getting the data the intersection is calculated and displayed using the circle in green.
-8. Return to step 2.
-##  NOTE:- The next value is updates when 5 more values from any of the node is received.
+## Cloning the project at your local system
+
+$ git clone https://github.com/kshitizrai/RSSI_Localisation_M3_Average.git
+
+### Prerequisites
+
+1. Processing IDE
+
+## Running on your local system
+
+1. After Installing Processing, connect the coordinator to your system, to receive the data. 
+2. Clone the repository.
+3. Check the baud rate of the coordinator and the port number(Generally on Linux->/dev/ttyUSB0)(Baud_Rate->38400)
+4. Update the anchor.csv file with the MAC_Address of the anchor , x coordinate , y coordinate , n and one hop RSSI value of anchor.
+5. Repeat the step 4 for all anchor you are planning to connect.
+6. Update the tag.csv file with the MAC_Address of tag's you want to tag. 
+7. Open the files in processing and change the COM_PORT variable in your machine.
+8. Press the play button. 
+
+### Examples:- 
+Check anchor.csv and tag.csv to understand how the data need's to be entered in the files. 
+
+### Implementation Algorithm 
+The code takes average of five values received from each anchor to reduce the fluctuations, after getting the RSSI values the distance from the corresponding anchor node is calculated based on following formula:
+
+                           r = 10^((A - Preceived)/10*n);    Done in anchor_received file
+
+When the r value of at least three anchor nodes is known the corresponding target node co-ordinates are calculated using the intersection of three circle formula:
+ ![](https://i.stack.imgur.com/wMacb.jpg)
+
+## Authors
+* **Kshitiz Rai** - 
+
+See also the list of [contributors] who participated in this project.
+
