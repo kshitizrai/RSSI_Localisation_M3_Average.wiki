@@ -27,7 +27,7 @@ Check anchor.csv and tag.csv to understand how the data need's to be entered in 
 ### Implementation Algorithm 
 The code takes average of five values received from each anchor to reduce the fluctuations, after getting the RSSI values the distance from the corresponding anchor node is calculated based on following formula:
 
-                           r = 10^((A - Preceived)/10*n);    Done in anchor_received file
+             r = 10^((A - Preceived)/10*n);    Done in anchor_received file
 
 When the r value of at least three anchor nodes is known the corresponding target node co-ordinates are calculated using the intersection of three circle formula:
  ![](https://i.stack.imgur.com/wMacb.jpg)
