@@ -37,3 +37,6 @@ When the r value of at least three anchor nodes is known the corresponding targe
 
 See also the list of [contributors] who participated in this project.
 
+References:- 
+1. For research paper: https://drive.google.com/open?id=1NbQBIdY1CRYrWqk0GeLpXD4XLCnXzWwv
+2. https://math.stackexchange.com/questions/1636072/find-intersection-point-of-3-circles
